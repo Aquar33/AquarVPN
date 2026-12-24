@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AQUAR VPN — Личный кабинет</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --card-2: #162036;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.14), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 16px 60px;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 10px; }
+    .btn-ghost {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.88rem;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+    }
+    .profile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .user-info { display: flex; align-items: center; gap: 14px; }
+    .avatar {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 1.25rem; color: #fff;
+    }
+    .user-name { font-size: 1.15rem; font-weight: 700; }
+    .user-meta { font-size: 0.85rem; color: var(--muted); }
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 600;
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+    }
+    .status-badge.offline {
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    h2 { font-size: 1.05rem; margin-bottom: 12px; color: #e2e8f0; }
+    .sub-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    input[type="text"] {
+      flex: 1;
+      min-width: 210px;
+      background: #090f1d;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--accent); }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: #fff;
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .actions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .tariffs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+    .tariff {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tariff-title { font-weight: 700; font-size: 1rem; }
+    .tariff-price { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
+    .tariff-desc { font-size: 0.84rem; color: var(--muted); }
+    .toast {
+      position: fixed;
+      bottom: 20px; left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      display: none;
+      z-index: 99;
+    }
+    .hint { font-size: 0.83rem; color: var(--muted); margin-top: 8px; }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">AQUAR VPN • КАБИНЕТ</div>
+      <div class="nav-links">
+        <a class="btn-ghost" href="index.html">Главная</a>
+        <a class="btn-ghost" href="terms.html">Оферта</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="profile-top">
+        <div class="user-info">
+          <div class="avatar" id="userAvatar">A</div>
+          <div>
+            <div class="user-name" id="userName">Гость AQUAR VPN</div>
+            <div class="user-meta" id="userMeta">Откройте через @AquarVPN_bot или сохраните свой ключ ниже</div>
+          </div>
+        </div>
+        <div class="status-badge offline" id="statusBadge">
+          <span class="dot"></span>
+          <span id="statusText">Ключ не привязан</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🔑 Моя ссылка-подписка / ключ доступа</h2>
+      <div class="sub-box">
+        <div class="input-row">
+          <input type="text" id="subInput" placeholder="Вставьте вашу ссылку подписки или vless:// ключ из бота..." />
+          <button class="btn btn-primary" onclick="saveKey()">Сохранить</button>
+          <button class="btn btn-secondary" onclick="copyKey()">Копировать</button>
+        </div>
+        <p class="hint">Ключ сохраняется локально в вашем браузере, чтобы вы могли быстро копировать его или импортировать в приложение в один клик.</p>
+      </div>
+
+      <div class="actions-grid">
+        <button class="btn btn-secondary" onclick="openInApp('happ')">📲 Добавить в Happ</button>
+        <button class="btn btn-secondary" onclick="openInApp('incy')">🚀 Добавить в Incy</button>
+        <a class="btn btn-primary" href="https://t.me/AquarVPN_bot" target="_blank">🤖 Получить / Продлить в боте</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💳 Быстрое продление подписки</h2>
+      <div class="tariffs">
+        <div class="tariff">
+          <div>
+            <div class="tariff-title">1 месяц</div>
+            <div class="tariff-price">150 ₽</div>
+            <div class="tariff-desc">VLESS Reality • Германия • Все протоколы</div>
+          </div>
+          <a class="btn btn-primary" href="https://t.me/AquarVPN_bot?start=plan_1m" target="_blank">Оформить в боте</a>
+        </div>
+        <div class="tariff">
+          <div>
+            <div class="tariff-title">3 месяца</div>
+            <div class="tariff-price">400 ₽</div>
+            <div class="tariff-desc">Выгода 50 ₽ • Автопродление ключа</div>
+          </div>
+          <a class="btn btn-primary" href="https://t.me/AquarVPN_bot?start=plan_3m" target="_blank">Оформить в боте</a>
+        </div>
+        <div class="tariff">
+          <div>
+            <div class="tariff-title">6 месяцев</div>
+            <div class="tariff-price">700 ₽</div>
+            <div class="tariff-desc">Выгода 200 ₽ • Приоритетная поддержка</div>
+          </div>
+          <a class="btn btn-primary" href="https://t.me/AquarVPN_bot?start=plan_6m" target="_blank">Оформить в боте</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>📱 Скачать клиентские приложения</h2>
+      <div class="actions-grid">
+        <a class="btn btn-secondary" href="https://apps.apple.com/app/happ-proxy-utility/id6504287215" target="_blank">Happ для iOS / macOS</a>
+        <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.happproxy" target="_blank">Happ для Android</a>
+        <a class="btn btn-secondary" href="https://github.com/Happ-proxy/happ-desktop/releases" target="_blank">Happ для Windows</a>
+        <a class="btn btn-secondary" href="https://t.me/AquarVPN" target="_blank">Инструкции и поддержка</a>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 AQUAR VPN • <a href="index.html">Главная</a> • <a href="terms.html">Публичная оферта</a> • <a href="https://t.me/AquarVPN_bot" target="_blank">@AquarVPN_bot</a>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => { t.style.display = 'none'; }, 2600);
+    }
+
+    function updateStatus(val) {
+      const badge = document.getElementById('statusBadge');
+      const text = document.getElementById('statusText');
+      if (val && val.trim().length > 8) {
+        badge.classList.remove('offline');
+        text.textContent = 'Ключ сохранён';
+      } else {
+        badge.classList.add('offline');
+        text.textContent = 'Ключ не привязан';
+      }
+    }
+
+    function saveKey() {
+      const val = document.getElementById('subInput').value.trim();
+      if (!val) {
+        showToast('Вставьте ссылку подписки или ключ');
+        return;
+      }
+      localStorage.setItem('aquar_vpn_key', val);
+      updateStatus(val);
+      showToast('✅ Ключ сохранён в личном кабинете');
+    }
+
+    function copyKey() {
+      const val = document.getElementById('subInput').value.trim();
+      if (!val) {
+        showToast('Сначала вставьте ваш ключ из бота');
+        return;
+      }
+      navigator.clipboard.writeText(val).then(() => {
+        showToast('📋 Ключ скопирован в буфер обмена');
+      });
+    }
+
+    function openInApp(app) {
+      const val = document.getElementById('subInput').value.trim();
+      if (!val) {
+        showToast('Сначала вставьте вашу ссылку подписки');
+        return;
+      }
+      const encoded = encodeURIComponent(val);
+      if (app === 'happ') {
+        window.location.href = 'happ://add/' + encoded;
+      } else {
+        copyKey();
+        showToast('📋 Ссылка скопирована — вставьте её в Incy');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      // 1. Проверяем Telegram WebApp (если открыто внутри Telegram)
+      if (window.Telegram && window.Telegram.WebApp) {
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+        if (user) {
+          const fullName = [user.first_name, user.last_name].filter(Boolean).join(' ');
+          document.getElementById('userName').textContent = fullName || 'Пользователь Telegram';
+          document.getElementById('userAvatar').textContent = (user.first_name || 'U')[0].toUpperCase();
+          document.getElementById('userMeta').textContent = `ID: ${user.id}` + (user.username ? ` • @${user.username}` : '');
+        }
+      }
+
+      // 2. Проверяем передачу ключа через URL (?key=...) или из localStorage
+      const params = new URLSearchParams(window.location.search);
+      const urlKey = params.get('key');
+      const savedKey = urlKey || localStorage.getItem('aquar_vpn_key') || '';
+      if (savedKey) {
+        document.getElementById('subInput').value = savedKey;
+        if (urlKey) localStorage.setItem('aquar_vpn_key', urlKey);
+        updateStatus(savedKey);
+      }
+    });
+  </script>
+</body>
+</html>

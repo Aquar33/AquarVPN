@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AQUAR VPN — Правила сервиса и публичная оферта</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --card-2: #162036;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --green: #22c55e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.12), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 10px; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: 0.2s;
+    }
+    .back-link:hover { border-color: var(--accent); color: var(--accent); }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+    .doc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .doc-section { display: none; }
+    .doc-section.active { display: block; }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+    .updated {
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-bottom: 22px;
+    }
+    h2 {
+      font-size: 1.1rem;
+      color: var(--accent);
+      margin: 22px 0 10px;
+    }
+    p {
+      color: #cbd5e1;
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+    ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+    li { margin-bottom: 8px; }
+    .notice {
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin: 16px 0;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    .notice.green {
+      background: rgba(34, 197, 94, 0.09);
+      border-left-color: var(--green);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      color: var(--accent);
+      background: var(--card-2);
+    }
+    footer {
+      margin-top: 32px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">AQUAR VPN</div>
+      <div class="nav-links">
+        <a class="back-link" href="index.html">← На главную</a>
+        <a class="back-link" href="cabinet.html">👤 Кабинет</a>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('offer', this)">Публичная оферта</button>
+      <button class="tab-btn" onclick="showTab('rules', this)">Правила использования</button>
+      <button class="tab-btn" onclick="showTab('privacy', this)">Конфиденциальность и возврат</button>
+    </div>
+
+    <div class="doc-card">
+      <section id="offer" class="doc-section active">
+        <h1>Публичная оферта о предоставлении доступа к инфраструктуре AQUAR VPN</h1>
+        <div class="updated">Редакция от 25 декабря 2026 г.</div>
+
+        <p>Настоящий документ является официальным предложением (публичной офертой) администрации сервиса <strong>AQUAR VPN</strong> (далее — «Исполнитель») заключить договор на предоставление удалённого технического доступа к защищённому каналу передачи данных (VPN-инфраструктуре) на изложенных ниже условиях.</p>
+
+        <h2>1. Акцепт оферты и порядок подключения</h2>
+        <ul>
+          <li>Полным и безоговорочным принятием (акцептом) условий настоящей оферты считается оформление заказа и оплата выбранного тарифа в Telegram-боте <strong>@AquarVPN_bot</strong>.</li>
+          <li>После подтверждения оплаты система автоматически формирует индивидуальный ключ конфигурации или ссылку-подписку для клиентских приложений (Happ, Incy и совместимых клиентов).</li>
+          <li>Услуга считается оказанной надлежащим образом с момента предоставления Пользователю работоспособного ключа доступа на оплаченный период.</li>
+        </ul>
+
+        <h2>2. Тарифы, пополнение баланса и компенсация комиссии</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Тариф</th>
+              <th>Срок действия</th>
+              <th>Лимит устройств</th>
+              <th>Стоимость</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1 месяц</td>
+              <td>30 дней</td>
+              <td>До 3 устройств</td>
+              <td><strong>99 ₽</strong></td>
+            </tr>
+            <tr>
+              <td>3 месяца</td>
+              <td>90 дней</td>
+              <td>До 3 устройств</td>
+              <td><strong>279 ₽</strong></td>
+            </tr>
+            <tr>
+              <td>6 месяцев</td>
+              <td>180 дней</td>
+              <td>До 5 устройств</td>
+              <td><strong>550 ₽</strong></td>
+            </tr>
+            <tr>
+              <td>12 месяцев</td>
+              <td>365 дней</td>
+              <td>Без лимита устройств</td>
+              <td><strong>999 ₽</strong></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="notice green">
+          <strong>Гарантия полного зачисления (100% на баланс):</strong> при пополнении баланса переводом по реквизитам банковская комиссия в размере <strong>45 ₽</strong> полностью компенсируется сервисом <strong>AQUAR VPN</strong> в виде автоматического бонуса. На внутренний баланс Пользователя в боте поступает <strong>полная сумма пополнения без удержаний</strong>.
+        </div>
+
+        <ul>
+          <li>Оплата производится через доступные в боте <strong>@AquarVPN_bot</strong> способы: с внутреннего баланса, криптовалютой или через Telegram Stars.</li>
+          <li>При продлении активной подписки новый оплаченный период суммируется с оставшимся сроком действия текущего ключа.</li>
+          <li>Бонусные средства, полученные по промокодам, партнёрской программе (20% от оплат приглашённых друзей) или в рамках компенсации комиссии, используются исключительно для оплаты и продления подписок внутри сервиса и не подлежат выводу.</li>
+        </ul>
+
+        <h2>3. Права и обязанности сторон</h2>
+        <ul>
+          <li>Исполнитель обязуется поддерживать работоспособность серверной инфраструктуры и оказывать техническую поддержку через официальный бот <strong>@AquarVPN_bot</strong> и канал <strong>@AquarVPN</strong>.</li>
+          <li>Исполнитель вправе проводить плановые технические работы, обновлять параметры подключения и изменять адреса серверов с сохранением работоспособности ссылки-подписки Пользователя.</li>
+          <li>Пользователь самостоятельно обеспечивает наличие совместимого устройства, установленного клиентского приложения и стабильного интернет-соединения со стороны своего оператора связи.</li>
+        </ul>
+      </section>
+
+      <section id="rules" class="doc-section">
+        <h1>Правила использования сервиса AQUAR VPN</h1>
+        <div class="updated">Редакция от 25 декабря 2026 г.</div>
+
+        <div class="notice">
+          Инфраструктура <strong>AQUAR VPN</strong> предназначена исключительно для защиты конфиденциальности соединения в публичных сетях, шифрования трафика и легитимного удалённого доступа.
+        </div>
+
+        <h2>1. Запрещённые действия</h2>
+        <p>При использовании сервиса Пользователю категорически запрещается:</p>
+        <ul>
+          <li>Использовать выделенный канал для любых действий, нарушающих применимое законодательство, включая распространение вредоносного ПО, фишинг, спам, DDoS-атаки и сканирование портов.</li>
+          <li>Передавать, публиковать в открытом доступе или перепродавать свой индивидуальный ключ доступа / ссылку-подписку третьим лицам.</li>
+          <li>Превышать установленный тарифом лимит одновременно подключённых устройств (3 устройства на тарифах 1 и 3 мес., 5 устройств на тарифе 6 мес.).</li>
+          <li>Использовать серверные мощности для массовой загрузки торрент-файлов (P2P-трафика), создающей критическую нагрузку на сетевой канал.</li>
+        </ul>
+
+        <h2>2. Ответственность и блокировка доступа</h2>
+        <ul>
+          <li>В случае выявления нарушений настоящих Правил Исполнитель вправе приостановить или аннулировать действие ключа без возврата денежных средств.</li>
+          <li>Исполнитель не несёт ответственности за временные ограничения скорости или доступности отдельных ресурсов, вызванные действиями интернет-провайдеров, операторов связи или третьих лиц.</li>
+        </ul>
+      </section>
+
+      <section id="privacy" class="doc-section">
+        <h1>Политика конфиденциальности и условия возврата</h1>
+        <div class="updated">Редакция от 25 декабря 2026 г.</div>
+
+        <h2>1. Обработка технических данных (No-Logs)</h2>
+        <ul>
+          <li>Сервис придерживается принципа минимизации данных: мы не записываем, не храним и не анализируем историю посещаемых сайтов, DNS-запросы и содержимое передаваемого трафика Пользователя.</li>
+          <li>Для выдачи ключа, учёта срока действия подписки и работы поддержки в базе данных бота сохраняются только технические идентификаторы Telegram (User ID, username), баланс и статус оплаты.</li>
+        </ul>
+
+        <h2>2. Условия возврата средств</h2>
+        <ul>
+          <li>Поскольку ключ доступа является цифровым товаром с мгновенной активацией, возврат средств после выдачи рабочего ключа не производится, за исключением случаев подтверждённой технической неработоспособности сервиса по вине Исполнителя.</li>
+          <li>По всем вопросам работы сервиса и спорным ситуациям обращайтесь через кнопку «Помощь» в боте <strong>@AquarVPN_bot</strong> или в канал <strong>@AquarVPN</strong>.</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer>
+      © 2026 AQUAR VPN • <a href="index.html">Главная</a> • <a href="cabinet.html">Личный кабинет</a> • <a href="https://t.me/AquarVPN_bot" target="_blank">@AquarVPN_bot</a>
+    </footer>
+  </div>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.doc-section').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
