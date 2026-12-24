@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AQUAR VPN — Быстрый и стабильный VLESS VPN</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --card-2: #152038;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 15% 60%, rgba(99, 102, 241, 0.14), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 68px;
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      color: #bbf7d0;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-links a.link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+    .nav-links a.link:hover { color: var(--text); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 48px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 780px;
+      margin: 0 auto 16px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 640px;
+      margin: 0 auto 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    /* Promo banner */
+    .promo-box {
+      max-width: 580px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.14));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+    }
+    .promo-text { font-size: 0.92rem; color: #e2e8f0; }
+    .promo-text strong { color: #fff; }
+    .promo-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg);
+      border: 1px dashed var(--accent);
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .promo-code:hover { background: rgba(56, 189, 248, 0.12); }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .section-head {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    /* Features */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      transition: 0.2s;
+    }
+    .card:hover { border-color: rgba(56, 189, 248, 0.35); }
+    .card-icon {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Tariffs */
+    .tariffs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 18px;
+    }
+    .tariff {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tariff.popular {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), var(--card));
+      box-shadow: 0 14px 34px rgba(56, 189, 248, 0.14);
+    }
+    .tag {
+      position: absolute;
+      top: -12px;
+      right: 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .tariff-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .price span {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .per-month {
+      font-size: 0.84rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .tariff ul {
+      list-style: none;
+      margin-bottom: 22px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+    .tariff li {
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tariff li::before {
+      content: "✓";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Apps & Partner */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .partner-banner {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    details[open] summary::after { content: "−"; }
+    details p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      border: 1px solid var(--accent);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 100;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 720px) {
+      .nav-links a.link, .status-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo-wrap">
+        <span class="logo">AQUAR VPN</span>
+        <span class="status-pill"><span class="dot"></span> Германия • Онлайн</span>
+      </a>
+      <div class="nav-links">
+        <a class="link" href="#features">Преимущества</a>
+        <a class="link" href="#tariffs">Тарифы</a>
+        <a class="link" href="#apps">Приложения</a>
+        <a class="link" href="#faq">FAQ</a>
+        <a class="btn btn-secondary" href="cabinet.html">👤 Кабинет</a>
+        <a class="btn btn-primary" href="https://t.me/AquarVPN_bot" target="_blank">Открыть бота</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">⚡ Протокол VLESS + Reality • Автовыдача за 2 секунды</div>
+      <h1>Быстрый и надёжный VPN для всех ваших устройств</h1>
+      <p>
+        Подключение в один клик через приложения <strong>Happ</strong> и <strong>Incy</strong>.
+        Безлимитный трафик, стабильная скорость в Германии и полная автоматизация прямо в Telegram.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://t.me/AquarVPN_bot" target="_blank">🚀 Подключиться в @AquarVPN_bot</a>
+        <a class="btn btn-secondary" href="cabinet.html">👤 Веб-кабинет и ключ</a>
+        <a class="btn btn-secondary" href="https://t.me/AquarVPN" target="_blank">📢 Наш Telegram-канал</a>
+      </div>
+
+      <div class="promo-box">
+        <div class="promo-text">
+          🎁 <strong>Бонус +50 ₽ на баланс</strong> для новых пользователей по промокоду (нажмите, чтобы скопировать):
+        </div>
+        <button class="promo-code" onclick="copyPromo('WP86_UEBD3O')">
+          <span>WP86_UEBD3O</span>
+          <span>📋</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <h2>Почему выбирают AQUAR VPN</h2>
+        <p>Современные протоколы связи и удобное управление подпиской</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3>VLESS + Reality</h3>
+          <p>Современное шифрование маскирует трафик под обычные HTTPS-запросы и обеспечивает стабильную работу без потери скорости.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>Мгновенная автовыдача</h3>
+          <p>Не нужно ждать администратора — бот сразу выдаёт готовую ссылку-подписку сразу после оплаты или активации промокода.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💸</div>
+          <h3>100% на баланс без комиссий</h3>
+          <p>При пополнении баланса переводом по реквизитам комиссию 45 ₽ мы берём на себя — вам приходит полная сумма.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tariffs">
+      <div class="section-head">
+        <h2>Прозрачные тарифы</h2>
+        <p>Оплата с баланса бота, криптовалютой или через Telegram Stars</p>
+      </div>
+      <div class="tariffs-grid">
+        <div class="tariff">
+          <div>
+            <div class="tariff-title">1 месяц</div>
+            <div class="price">99 ₽ <span>/ 30 дн.</span></div>
+            <div class="per-month">Базовый старт</div>
+            <ul>
+              <li>Безлимитный трафик</li>
+              <li>До 3 устройств одновременно</li>
+              <li>Локация: Германия</li>
+              <li>Автовыдача ключа 24/7</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="https://t.me/AquarVPN_bot" target="_blank">Выбрать 1 мес.</a>
+        </div>
+
+        <div class="tariff popular">
+          <div class="tag">Популярный</div>
+          <div>
+            <div class="tariff-title">3 месяца</div>
+            <div class="price">279 ₽ <span>/ 90 дн.</span></div>
+            <div class="per-month">≈ 93 ₽ в месяц</div>
+            <ul>
+              <li>Безлимитный трафик</li>
+              <li>До 3 устройств одновременно</li>
+              <li>Локация: Германия</li>
+              <li>Удобное продление без смены ключа</li>
+            </ul>
+          </div>
+          <a class="btn btn-primary" href="https://t.me/AquarVPN_bot" target="_blank">Выбрать 3 мес.</a>
+        </div>
+
+        <div class="tariff">
+          <div>
+            <div class="tariff-title">6 месяцев</div>
+            <div class="price">550 ₽ <span>/ 180 дн.</span></div>
+            <div class="per-month">≈ 92 ₽ в месяц</div>
+            <ul>
+              <li>Безлимитный трафик</li>
+              <li>До 5 устройств одновременно</li>
+              <li>Локация: Германия</li>
+              <li>Приоритетная поддержка</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="https://t.me/AquarVPN_bot" target="_blank">Выбрать 6 мес.</a>
+        </div>
+
+        <div class="tariff">
+          <div>
+            <div class="tariff-title">12 месяцев</div>
+            <div class="price">999 ₽ <span>/ 365 дн.</span></div>
+            <div class="per-month">≈ 82 ₽ в месяц — максимум выгоды</div>
+            <ul>
+              <li>Безлимитный трафик</li>
+              <li><strong>Без лимита устройств</strong></li>
+              <li>Локация: Германия</li>
+              <li>Максимальная экономия за год</li>
+            </ul>
+          </div>
+          <a class="btn btn-secondary" href="https://t.me/AquarVPN_bot" target="_blank">Выбрать 12 мес.</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="partner-banner">
+        <div style="max-width: 650px;">
+          <h3 style="font-size: 1.35rem; margin-bottom: 8px;">🤝 Партнёрская программа — 20% с каждой оплаты</h3>
+          <p style="color: #cbd5e1; font-size: 0.95rem;">
+            Приглашайте друзей по своей персональной ссылке в разделе <strong>«Партнёрка»</strong> бота и получайте
+            <strong>20% от каждой их оплаты</strong> прямо на свой баланс для покупки и продления подписки.
+          </p>
+        </div>
+        <a class="btn btn-primary" href="https://t.me/AquarVPN_bot" target="_blank">Получить ссылку в боте</a>
+      </div>
+    </section>
+
+    <section id="apps">
+      <div class="section-head">
+        <h2>Как подключиться за 1 минуту</h2>
+        <p>Установите приложение для вашей платформы и вставьте подписку из бота</p>
+      </div>
+      <div class="apps-grid">
+        <div class="app-card">
+          <div>
+            <h3>📱 iPhone / iPad (iOS)</h3>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">Официальный клиент Happ в App Store</p>
+          </div>
+          <a class="btn btn-secondary" href="https://apps.apple.com/app/happ-proxy-utility/id6504287215" target="_blank">Скачать Happ (iOS)</a>
+        </div>
+        <div class="app-card">
+          <div>
+            <h3>🤖 Android</h3>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">Клиент Happ в Google Play или APK</p>
+          </div>
+          <a class="btn btn-secondary" href="https://play.google.com/store/apps/details?id=com.happproxy" target="_blank">Скачать Happ (Android)</a>
+        </div>
+        <div class="app-card">
+          <div>
+            <h3>💻 Windows / macOS</h3>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">Десктопная версия Happ для ПК и ноутбуков</p>
+          </div>
+          <a class="btn btn-secondary" href="https://github.com/Happ-proxy/happ-desktop/releases/latest" target="_blank">Скачать Happ (ПК)</a>
+        </div>
+        <div class="app-card">
+          <div>
+            <h3>🔑 Личный кабинет</h3>
+            <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">Быстрый импорт ключа в Happ и Incy в 1 тап</p>
+          </div>
+          <a class="btn btn-primary" href="cabinet.html">Открыть кабинет</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="section-head">
+        <h2>Частые вопросы</h2>
+        <p>Короткие ответы перед подключением</p>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>Как активировать промокод WP86_UEBD3O на 50 ₽?</summary>
+          <p>Перейдите в бота <strong>@AquarVPN_bot</strong>, нажмите кнопку <strong>«Промокод»</strong> в главном меню и отправьте код <code>WP86_UEBD3O</code>. Бонус 50 ₽ сразу зачислится на ваш внутренний баланс.</p>
+        </details>
+        <details>
+          <summary>Как подключить ключ в Happ или Incy?</summary>
+          <p>Скопируйте ссылку-подписку в разделе <strong>«Мой VPN»</strong> бота, откройте приложение Happ или Incy, нажмите «+» (Добавить из буфера обмена) и включите соединение.</p>
+        </details>
+        <details>
+          <summary>Что будет с комиссией 45 ₽ при пополнении по реквизитам?</summary>
+          <p>Мы полностью компенсируем комиссию 45 ₽ — на ваш баланс в боте зачисляется полная сумма пополнения без удержаний. Рассчитать сумму можно в <a href="cabinet.html" style="color: var(--accent);">Веб-кабинете</a>.</p>
+        </details>
+        <details>
+          <summary>Нужно ли заново вставлять ключ при продлении?</summary>
+          <p>Нет. При продлении подписки срок действия вашей текущей ссылки автоматически увеличивается — достаточно нажать кнопку обновления подписки внутри приложения.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 AQUAR VPN • Все права защищены</div>
+      <div class="footer-links">
+        <a href="cabinet.html">Личный кабинет</a>
+        <a href="terms.html">Публичная оферта и правила</a>
+        <a href="https://t.me/AquarVPN" target="_blank">Telegram-канал</a>
+        <a href="https://t.me/AquarVPN_bot" target="_blank">Поддержка в боте</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast">Промокод WP86_UEBD3O (+50 ₽) скопирован!</div>
+
+  <script>
+    function copyPromo(code) {
+      navigator.clipboard.writeText(code).then(() => {
+        const toast = document.getElementById('toast');
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2800);
+      });
+    }
+  </script>
+</body>
+</html>
